@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://multisitebrowser.onrender.com/sitemap.xml

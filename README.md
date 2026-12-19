@@ -1,18 +1,17 @@
 # Official Site (static)
 
-Files: index.html (whole site), 404.html, robots.txt.
-Add your logo as `logo.png` and `favicon.png` next to index.html.
+Pages: index.html (home), install.html, developer.html, privacy.html, terms.html, contact.html, 404.html.
+Shared files are in `assets/`. Logo files: logo.png (full logo) and favicon.png (the M mark).
+
+## Edit your details
+Open `assets/config.js`: developer name, role, bio, photo, social links (TikTok is already set),
+app version and the APK download link.
+
+## App download link (APK)
+1. Upload your APK to the repository root, for example `MultiSiteBrowser.apk`.
+2. In `assets/config.js` set `apkUrl: "MultiSiteBrowser.apk"`.
+3. Commit. Render redeploys and the Install page button starts working.
 
 ## GitHub + Render (free static site)
-1. Create a new GitHub repository and upload these files to the repository root.
-2. On render.com: New > Static Site > connect the repository.
-3. Build Command: leave empty. Publish Directory: `.` (a single dot).
-4. Create the site. Render gives you a link like https://your-name.onrender.com.
-5. Put that link in the Android app: `SiteConfig.java` > `LIVE_URL`, and raise `VERSION` by 1.
-
-## Customise
-Open index.html and edit the CONFIG block at the top of the script:
-brand name, tagline, logo file, app download link, contacts and default shortcuts.
-
-## Logo files
-logo.png = full logo (transparent background). favicon.png = the M mark. Replace them any time with the same names.
+Upload ALL files and the `assets` folder to the repository root.
+Render: Static Site, Build Command empty, Publish Directory `.`

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
+<noscript><style>body{opacity:1}.reveal{opacity:1;transform:none}</style></noscript>
+<title>Developer | Multi Site</title>
+<meta name="description" content="Meet the developer of Multi Site Browser.">
+</head>
+<body>
+<header id="hdr"></header>
+<main>
+<section class="phero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="chip c-blue" data-icon="code"></div>
+    <h1><span class="en">Developer</span><span class="bn">ডেভেলপার</span></h1>
+    <p><span class="en">The person behind Multi Site.</span><span class="bn">Multi Site-এর পেছনের মানুষটি।</span></p>
+  </div>
+</section>
+<section class="wrap" style="padding:36px 20px 70px">
+  <div class="banner"></div>
+  <div class="prof reveal">
+    <div class="ava" id="ava"></div>
+    <h2 id="dname"></h2>
+    <span class="role" id="drole"></span>
+    <p id="dbio"></p>
+    <div class="links" id="dlinks"></div>
+    <div class="links hide-in-app" style="margin-top:12px">
+      <a class="btn" href="install.html" data-icon="download"><span class="en">Get the app</span><span class="bn">অ্যাপ নিন</span></a>
+      <a class="btn" href="contact.html" data-icon="mail"><span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer id="ftr"></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  var S=window.SITE,D=S.developer,I=window.SiteUI,$=function(s){return document.querySelector(s)};
+  $("#ava").innerHTML = D.photo ? '<img src="'+D.photo+'" alt="">' : '<img class="mk" src="favicon.png" alt="">';
+  $("#dname").textContent=D.name;
+  $("#drole").innerHTML=I.t(D.role.en,D.role.bn);
+  $("#dbio").innerHTML=I.t(D.bio.en,D.bio.bn);
+  $("#dlinks").innerHTML=I.socialLinks("");
+})();
+</script>
+</body>
+</html>
