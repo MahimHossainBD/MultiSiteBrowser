@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multi Site</title>
+<meta name="description" content="Multi Site: a free browser that keeps all your favourite websites in one place.">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:image" content="logo.png">
+<style>
+:root{--bg:#ffffff;--surface:#f2f6f7;--text:#1b2a2f;--muted:#5b6b72;--line:#d9e3e6;--primary:#0d9488;--primary-d:#0f766e;--accent:#f59e0b;--shadow:0 2px 10px rgba(20,40,46,.16)}
+[data-theme="dark"]{--bg:#0a1014;--surface:#0f181e;--text:#e6f1f4;--muted:#8aa4ad;--line:#263640;--shadow:0 2px 10px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:var(--bg);border-bottom:1px solid transparent}
+header.scrolled{border-bottom-color:var(--line)}
+nav{display:flex;gap:16px;font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--text)}
+.tools{display:flex;align-items:center;gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted)}
+.icon-btn:hover{background:var(--surface)}
+.pill{background:var(--primary);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.hero{min-height:calc(100vh - 110px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px 56px;text-align:center}
+.logo{width:100%;max-width:330px;margin:0 auto 8px}
+.logo img{display:block;width:100%;height:auto;margin:0 auto}
+.logo svg{display:block;width:84px;height:84px;margin:0 auto}
+[data-theme="dark"] .logo img{background:#fff;border-radius:26px;padding:14px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#wordmark{font-size:clamp(40px,11vw,64px);font-weight:600;letter-spacing:-1px;line-height:1.1;color:var(--primary)}
+.tag{color:var(--muted);margin-top:6px;font-size:15px}
+.clock{margin:14px 0 22px;color:var(--muted);font-size:13px}
+.clock b{color:var(--text);font-weight:600}
+.search{position:relative;width:100%;max-width:640px}
+.sb{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 8px 0 16px;height:52px}
+.sb:hover,.sb:focus-within{box-shadow:var(--shadow);border-color:transparent}
+.sb svg{flex:none;width:20px;height:20px;fill:var(--muted)}
+.sb input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-size:16px;height:100%}
+.sb .x{width:32px;height:32px;border:0;background:transparent;border-radius:50%;color:var(--muted);font-size:18px;display:none}
+.recent{position:absolute;left:0;right:0;top:58px;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:none;text-align:left;z-index:10}
+.recent .rh{display:flex;justify-content:space-between;padding:10px 16px 4px;font-size:12px;color:var(--muted)}
+.recent .rh button{border:0;background:none;color:var(--primary);font-size:12px}
+.recent a{display:block;padding:10px 16px;font-size:15px;cursor:pointer}
+.recent a:hover{background:var(--surface)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.seg button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 13px;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.btn{background:var(--surface);border:1px solid var(--surface);border-radius:8px;padding:10px 18px;font-size:14px}
+.btn:hover{border-color:var(--line)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.tiles-wrap{width:100%;max-width:560px;margin-top:34px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 2px;border-radius:14px}
+.tile:hover{background:var(--surface)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:20px}
+.tile span.nm{font-size:12px;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+.tile.add .av{background:var(--surface);color:var(--muted);font-size:26px;border:1px dashed var(--line)}
+.ctl{display:none;position:absolute;top:0;right:2px;gap:2px}
+.editing .ctl{display:flex}
+.ctl button{width:24px;height:24px;border-radius:50%;border:0;background:var(--text);color:var(--bg);font-size:12px;line-height:1}
+.edit-link{margin-top:8px;border:0;background:none;color:var(--primary);font-size:13px}
+.section{max-width:960px;margin:0 auto;padding:56px 20px}
+.section h2{font-size:26px;margin-bottom:12px}
+.section p{color:var(--muted);max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .ic{font-size:26px;margin-bottom:8px}
+.card h3{font-size:17px;margin-bottom:4px}
+.card p{font-size:14px}
+.contact a{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+.contact a:hover{border-color:var(--primary);color:var(--primary)}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:22px 16px;text-align:center;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:4px}
+.offline{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;width:100%;max-width:380px}
+.box h3{margin-bottom:12px}
+.box label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.box input{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font-size:15px;outline:0}
+.box input:focus{border-color:var(--primary)}
+.box .row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.err{color:#e11d48;font-size:13px;margin-top:6px;min-height:18px}
+@media(max-width:520px){nav{gap:12px;font-size:13px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <nav>
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#features" data-i18n="nav_features">Features</a>
+    <a href="#contact" id="navContact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button class="icon-btn" id="langBtn" aria-label="Language">বাং</button>
+    <button class="icon-btn" id="themeBtn" aria-label="Theme">◐</button>
+    <a class="pill" id="dlBtn" style="display:none" data-i18n="download">Download app</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="logo" id="logo"></div>
+    <h1 id="wordmark">Multi Site</h1>
+    <p class="tag" id="tagline"></p>
+    <p class="clock"><span id="greet"></span> &middot; <b id="time"></b> &middot; <span id="date"></span></p>
+
+    <div class="search">
+      <div class="sb">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="ph">
+        <button class="x" id="clearQ" aria-label="Clear">&times;</button>
+      </div>
+      <div class="recent" id="recent"></div>
+    </div>
+
+    <div class="seg" id="engines"></div>
+    <div class="actions">
+      <button class="btn primary" id="goBtn" data-i18n="search">Search</button>
+      <button class="btn" id="openBtn" data-i18n="open">Open website</button>
+    </div>
+
+    <div class="tiles-wrap">
+      <div class="tiles" id="tiles"></div>
+      <button class="edit-link" id="editBtn" data-i18n="edit">Edit shortcuts</button>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <h2 data-i18n="nav_about">About</h2>
+    <p data-i18n="about_text"></p>
+  </section>
+
+  <section class="section" id="features" style="padding-top:0">
+    <h2 data-i18n="nav_features">Features</h2>
+    <div class="grid" id="featureGrid"></div>
+  </section>
+
+  <section class="section contact" id="contact" style="display:none;padding-top:0">
+    <h2 data-i18n="nav_contact">Contact</h2>
+    <div id="contactLinks"></div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; <span id="year"></span> <span id="brandFoot"></span></p>
+  <p data-i18n="privacy"></p>
+</footer>
+
+<div class="offline" id="offline" data-i18n="offline">You are offline</div>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mTitle"></h3>
+    <label data-i18n="f_name">Name</label>
+    <input id="mName" type="text" maxlength="24">
+    <label data-i18n="f_url">Website link</label>
+    <input id="mUrl" type="text" inputmode="url" autocapitalize="off" placeholder="example.com">
+    <div class="err" id="mErr"></div>
+    <div class="row">
+      <button class="btn" id="mCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn primary" id="mSave" data-i18n="save">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Edit these values to customise the site ===== */
+var CONFIG = {
+  brand: "Multi Site",
+  tagline: { en: "All your websites, one place.", bn: "আপনার সব ওয়েবসাইট, এক জায়গায়।" },
+  logo: "logo.png",          // put your logo file next to index.html
+  downloadUrl: "",           // link to your app file; leave empty to hide the button
+  contacts: { email: "", whatsapp: "", telegram: "" },  // whatsapp: number with country code, telegram: username
+  shortcuts: [
+    { n: "Google", u: "https://www.google.com" },
+    { n: "YouTube", u: "https://www.youtube.com" },
+    { n: "Gmail", u: "https://mail.google.com" },
+    { n: "Facebook", u: "https://www.facebook.com" },
+    { n: "Instagram", u: "https://www.instagram.com" },
+    { n: "TikTok", u: "https://www.tiktok.com" },
+    { n: "WhatsApp", u: "https://web.whatsapp.com" },
+    { n: "Wikipedia", u: "https://www.wikipedia.org" }
+  ]
+};
+/* =================================================== */
+
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  var T = {
+    en: { nav_about: "About", nav_features: "Features", nav_contact: "Contact", download: "Download app",
+      ph: "Search or type a website address", search: "Search", open: "Open website",
+      edit: "Edit shortcuts", done: "Done editing", add: "Add shortcut", edit_sc: "Edit shortcut",
+      about_text: "Multi Site is a free browser that keeps all your favourite websites in one place. Log in on each website with your own account, switch between sites in one tap, and keep your screen clean and fast.",
+      privacy: "Your shortcuts and recent searches are saved only on this device.",
+      offline: "You are offline", recent: "Recent searches", clear: "Clear",
+      f_name: "Name", f_url: "Website link", cancel: "Cancel", save: "Save",
+      e_url: "Enter a valid website link", e_name: "Enter a name",
+      g_morning: "Good morning", g_afternoon: "Good afternoon", g_evening: "Good evening", g_night: "Good night" },
+    bn: { nav_about: "আমাদের সম্পর্কে", nav_features: "ফিচার", nav_contact: "যোগাযোগ", download: "অ্যাপ ডাউনলোড",
+      ph: "সার্চ করুন বা ওয়েবসাইটের ঠিকানা লিখুন", search: "সার্চ", open: "ওয়েবসাইট খুলুন",
+      edit: "শর্টকাট এডিট", done: "এডিট শেষ", add: "শর্টকাট যোগ", edit_sc: "শর্টকাট এডিট",
+      about_text: "Multi Site একটি ফ্রি ব্রাউজার, যেখানে আপনার পছন্দের সব ওয়েবসাইট এক জায়গায় থাকে। প্রতিটি সাইটে নিজের অ্যাকাউন্টে লগইন করুন, এক ট্যাপে সাইট বদলান, আর স্ক্রিন রাখুন পরিষ্কার ও দ্রুত।",
+      privacy: "আপনার শর্টকাট ও সাম্প্রতিক সার্চ শুধু এই ডিভাইসেই সেভ থাকে।",
+      offline: "আপনি অফলাইনে আছেন", recent: "সাম্প্রতিক সার্চ", clear: "মুছুন",
+      f_name: "নাম", f_url: "ওয়েবসাইট লিংক", cancel: "বাতিল", save: "সেভ",
+      e_url: "সঠিক ওয়েবসাইট লিংক দিন", e_name: "একটি নাম দিন",
+      g_morning: "সুপ্রভাত", g_afternoon: "শুভ অপরাহ্ন", g_evening: "শুভ সন্ধ্যা", g_night: "শুভ রাত্রি" }
+  };
+
+  var FEATURES = [
+    { i: "🌐", t: { en: "Many sites, one app", bn: "একাধিক সাইট, এক অ্যাপ" },
+      d: { en: "Open and switch between all your websites. Each site keeps its own login.", bn: "সব ওয়েবসাইট খুলুন ও বদলান। প্রতিটি সাইটের লগইন আলাদা থাকে।" } },
+    { i: "🆓", t: { en: "100% free", bn: "সম্পূর্ণ ফ্রি" },
+      d: { en: "No subscription, no sign-up and no payments.", bn: "কোনো সাবস্ক্রিপশন, রেজিস্ট্রেশন বা পেমেন্ট নেই।" } },
+    { i: "⚡", t: { en: "Fast and light", bn: "দ্রুত ও হালকা" },
+      d: { en: "Built-in ad and tracker blocker and a data saver mode.", bn: "বিল্ট-ইন অ্যাড ও ট্র্যাকার ব্লকার এবং ডেটা সেভার মোড।" } },
+    { i: "🔗", t: { en: "Links open in apps", bn: "লিংক সরাসরি অ্যাপে" },
+      d: { en: "Instagram, YouTube and more open in their own app, with a movable button to come back.", bn: "ইনস্টাগ্রাম, ইউটিউবসহ আরও লিংক নিজ নিজ অ্যাপে খোলে, ফিরে আসতে সরানো যায় এমন বাটন থাকে।" } },
+    { i: "🪟", t: { en: "Floating browser", bn: "ভাসমান ব্রাউজার" },
+      d: { en: "A resizable mini browser window above other apps.", bn: "অন্য অ্যাপের উপরে ছোট-বড় করা যায় এমন মিনি ব্রাউজার।" } },
+    { i: "📊", t: { en: "Live meters", bn: "লাইভ মিটার" },
+      d: { en: "Real RAM, CPU and data usage in small circles in a corner.", bn: "কোনায় ছোট বৃত্তে আসল RAM, CPU ও ডেটা ব্যবহার।" } }
+  ];
+
+  var ENGINES = [
+    { id: "google", n: "Google", u: "https://www.google.com/search?q=" },
+    { id: "bing", n: "Bing", u: "https://www.bing.com/search?q=" },
+    { id: "duckduckgo", n: "DuckDuckGo", u: "https://duckduckgo.com/?q=" },
+    { id: "yahoo", n: "Yahoo", u: "https://search.yahoo.com/search?p=" }
+  ];
+  var COLORS = ["#0d9488", "#f59e0b", "#e11d48", "#0284c7", "#16a34a", "#ea580c", "#0891b2", "#ca8a04"];
+
+  var lang = store.get("lang", (navigator.language || "en").toLowerCase().indexOf("bn") === 0 ? "bn" : "en");
+  var engine = store.get("engine", "google");
+  var shortcuts = store.get("shortcuts", CONFIG.shortcuts);
+  var editing = false, editIdx = -1;
+
+  function t(k) { return T[lang][k] || k; }
+
+  /* ---------- theme ---------- */
+  function applyTheme(m) {
+    document.documentElement.setAttribute("data-theme", m);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", m === "dark" ? "#0a1014" : "#0d9488");
+  }
+  var theme = store.get("theme", window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  applyTheme(theme);
+  $("#themeBtn").onclick = function () { theme = theme === "dark" ? "light" : "dark"; store.set("theme", theme); applyTheme(theme); };
+
+  /* ---------- brand / logo ---------- */
+  function brand() {
+    document.title = CONFIG.brand + " | Official Site";
+    $("#brandFoot").textContent = CONFIG.brand;
+    var el = $("#wordmark");
+    el.textContent = "";
+    if (/[^\u0000-\u024F]/.test(CONFIG.brand)) { el.textContent = CONFIG.brand; return; }
+    var cols = ["#0d9488", "#f59e0b", "#e11d48", "#0284c7", "#16a34a"], i = 0;
+    Array.prototype.forEach.call(CONFIG.brand, function (ch) {
+      var s = document.createElement("span");
+      s.textContent = ch;
+      if (ch.trim()) s.style.color = cols[i++ % cols.length];
+      el.appendChild(s);
+    });
+  }
+  var logoBox = $("#logo");
+  logoBox.innerHTML = '<svg viewBox="0 0 96 96"><rect width="96" height="96" rx="22" fill="#0d9488"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="48" cy="48" r="24"/><path d="M24 48h48M48 24c-12 12-12 36 0 48M48 24c12 12 12 36 0 48"/></g><circle cx="72" cy="24" r="7" fill="#f59e0b"/></svg>';
+  var img = new Image();
+  img.onload = function () { logoBox.innerHTML = ""; logoBox.appendChild(img); img.alt = CONFIG.brand; $("#wordmark").className = "sr"; };
+  img.src = CONFIG.logo;
+
+  /* ---------- greeting / clock ---------- */
+  function tick() {
+    var d = new Date(), h = d.getHours();
+    var g = h < 5 ? "g_night" : h < 12 ? "g_morning" : h < 17 ? "g_afternoon" : h < 21 ? "g_evening" : "g_night";
+    var loc = lang === "bn" ? "bn-BD" : "en-US";
+    $("#greet").textContent = t(g);
+    $("#time").textContent = d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
+    $("#date").textContent = d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long" });
+  }
+  setInterval(tick, 15000);
+
+  /* ---------- language ---------- */
+  function setLang(l) {
+    lang = l; store.set("lang", l);
+    document.documentElement.lang = l;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (e) { e.textContent = t(e.getAttribute("data-i18n")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (e) { e.placeholder = t(e.getAttribute("data-i18n-ph")); });
+    $("#langBtn").textContent = l === "bn" ? "EN" : "বাং";
+    $("#tagline").textContent = CONFIG.tagline[l];
+    $("#editBtn").textContent = editing ? t("done") : t("edit");
+    var g = $("#featureGrid"); g.innerHTML = "";
+    FEATURES.forEach(function (f) {
+      var c = document.createElement("div"); c.className = "card";
+      c.innerHTML = '<div class="ic"></div><h3></h3><p></p>';
+      c.children[0].textContent = f.i; c.children[1].textContent = f.t[l]; c.children[2].textContent = f.d[l];
+      g.appendChild(c);
+    });
+    renderRecent(); tick();
+  }
+  $("#langBtn").onclick = function () { setLang(lang === "bn" ? "en" : "bn"); };
+
+  /* ---------- download / contact ---------- */
+  if (CONFIG.downloadUrl) { var dl = $("#dlBtn"); dl.href = CONFIG.downloadUrl; dl.style.display = "inline-block"; }
+  (function () {
+    var c = CONFIG.contacts, box = $("#contactLinks"), any = false;
+    function add(label, href) { var a = document.createElement("a"); a.textContent = label; a.href = href; box.appendChild(a); any = true; }
+    if (c.email) add("Email", "mailto:" + c.email);
+    if (c.whatsapp) add("WhatsApp", "https://wa.me/" + c.whatsapp.replace(/[^0-9]/g, ""));
+    if (c.telegram) add("Telegram", "https://t.me/" + c.telegram.replace(/^@/, ""));
+    if (any) $("#contact").style.display = "block"; else $("#navContact").style.display = "none";
+  })();
+
+  /* ---------- search ---------- */
+  function isUrl(s) { return !/\s/.test(s) && /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(:\d+)?(\/.*)?$/i.test(s); }
+  function toUrl(s) { return /^https?:\/\//i.test(s) ? s : "https://" + s; }
+  function pushRecent(q) {
+    var r = store.get("recent", []).filter(function (x) { return x !== q; });
+    r.unshift(q); store.set("recent", r.slice(0, 8));
+  }
+  function go(forceOpen) {
+    var q = $("#q").value.trim();
+    if (!q) return;
+    if (forceOpen || isUrl(q)) { var u = toUrl(q); if (isUrl(q)) { location.href = u; return; } }
+    pushRecent(q);
+    var e = ENGINES.filter(function (x) { return x.id === engine; })[0] || ENGINES[0];
+    location.href = e.u + encodeURIComponent(q);
+  }
+  $("#goBtn").onclick = function () { go(false); };
+  $("#openBtn").onclick = function () {
+    var q = $("#q").value.trim();
+    if (q && isUrl(q)) location.href = toUrl(q); else if (q) go(false);
+  };
+  $("#q").addEventListener("keydown", function (e) { if (e.key === "Enter") go(false); });
+  $("#q").addEventListener("input", function () { $("#clearQ").style.display = this.value ? "block" : "none"; renderRecent(); });
+  $("#q").addEventListener("focus", renderRecent);
+  $("#clearQ").onclick = function () { $("#q").value = ""; this.style.display = "none"; $("#q").focus(); renderRecent(); };
+  document.addEventListener("click", function (e) { if (!e.target.closest(".search")) $("#recent").style.display = "none"; });
+
+  function renderRecent() {
+    var box = $("#recent"), r = store.get("recent", []);
+    if (!r.length || $("#q").value || document.activeElement !== $("#q")) { box.style.display = "none"; return; }
+    box.innerHTML = "";
+    var h = document.createElement("div"); h.className = "rh";
+    var s = document.createElement("span"); s.textContent = t("recent");
+    var b = document.createElement("button"); b.textContent = t("clear");
+    b.onclick = function () { store.set("recent", []); box.style.display = "none"; };
+    h.appendChild(s); h.appendChild(b); box.appendChild(h);
+    r.forEach(function (q) {
+      var a = document.createElement("a"); a.textContent = q;
+      a.onclick = function () { $("#q").value = q; go(false); };
+      box.appendChild(a);
+    });
+    box.style.display = "block";
+  }
+
+  function renderEngines() {
+    var box = $("#engines"); box.innerHTML = "";
+    ENGINES.forEach(function (e) {
+      var b = document.createElement("button"); b.textContent = e.n;
+      if (e.id === engine) b.className = "on";
+      b.onclick = function () { engine = e.id; store.set("engine", e.id); renderEngines(); };
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- shortcuts ---------- */
+  function hostOf(u) { try { return new URL(u).hostname; } catch (e) { return ""; } }
+  function normUrl(s) {
+    s = (s || "").trim(); if (!s || /\s/.test(s)) return null;
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    var h = hostOf(s); return h && h.indexOf(".") > 0 ? s : null;
+  }
+  function renderTiles() {
+    var box = $("#tiles"); box.innerHTML = "";
+    document.body.className = editing ? "editing" : "";
+    shortcuts.forEach(function (s, i) {
+      var tile = document.createElement("div"); tile.className = "tile";
+      var a = document.createElement("a"); a.href = s.u; a.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:6px";
+      var av = document.createElement("div"); av.className = "av"; av.style.background = COLORS[i % COLORS.length];
+      av.textContent = (s.n || "?").charAt(0).toUpperCase();
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = s.n;
+      a.appendChild(av); a.appendChild(nm);
+      a.onclick = function (e) { if (editing) e.preventDefault(); };
+      var ctl = document.createElement("div"); ctl.className = "ctl";
+      var eb = document.createElement("button"); eb.textContent = "✎"; eb.onclick = function () { openModal(i); };
+      var db = document.createElement("button"); db.textContent = "×";
+      db.onclick = function () { shortcuts.splice(i, 1); store.set("shortcuts", shortcuts); renderTiles(); };
+      ctl.appendChild(eb); ctl.appendChild(db);
+      tile.appendChild(a); tile.appendChild(ctl); box.appendChild(tile);
+    });
+    var add = document.createElement("div"); add.className = "tile add"; add.style.cursor = "pointer";
+    add.innerHTML = '<div class="av">+</div><span class="nm"></span>';
+    add.querySelector(".nm").textContent = t("add");
+    add.onclick = function () { openModal(-1); };
+    box.appendChild(add);
+  }
+  $("#editBtn").onclick = function () { editing = !editing; $("#editBtn").textContent = editing ? t("done") : t("edit"); renderTiles(); };
+
+  function openModal(i) {
+    editIdx = i; $("#mErr").textContent = "";
+    $("#mTitle").textContent = i < 0 ? t("add") : t("edit_sc");
+    $("#mName").value = i < 0 ? "" : shortcuts[i].n;
+    $("#mUrl").value = i < 0 ? "" : shortcuts[i].u;
+    $("#modal").className = "modal show";
+  }
+  function closeModal() { $("#modal").className = "modal"; }
+  $("#mCancel").onclick = closeModal;
+  $("#mSave").onclick = function () {
+    var n = $("#mName").value.trim(), u = normUrl($("#mUrl").value);
+    if (!u) { $("#mErr").textContent = t("e_url"); return; }
+    if (!n) n = hostOf(u).replace(/^www\./, "");
+    if (editIdx < 0) shortcuts.push({ n: n, u: u }); else shortcuts[editIdx] = { n: n, u: u };
+    store.set("shortcuts", shortcuts); closeModal(); renderTiles();
+  };
+
+  /* ---------- misc ---------- */
+  $("#year").textContent = new Date().getFullYear();
+  window.addEventListener("scroll", function () { $("#top").className = window.scrollY > 8 ? "scrolled" : ""; });
+  function net() { $("#offline").style.display = navigator.onLine ? "none" : "block"; }
+  window.addEventListener("online", net); window.addEventListener("offline", net); net();
+
+  brand(); renderEngines(); renderTiles(); setLang(lang);
+})();
+</script>
+</body>
+</html>
