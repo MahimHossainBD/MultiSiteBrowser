@@ -21,7 +21,7 @@ window.SITE = {
   // Leave a value empty to hide that button. TikTok / Instagram / etc.: username only, without @.
   socials: {
     tiktok: "MahimHossainBD",
-    youtube: "", facebook: "", instagram: "", telegram: "",
+    youtube: "MahimHossain-BD", facebook: "", instagram: "", telegram: "",
     whatsapp: "",   // number with country code, digits only
     email: ""
   },
