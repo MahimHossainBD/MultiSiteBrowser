@@ -6,7 +6,7 @@ window.SITE = {
   minAndroid: "8.0",
   // Direct link to the APK. Upload the file to this repository and use its name (e.g. "MultiSiteBrowser.apk"),
   // or paste a full https link. Leave empty to show "Link coming soon".
-  apkUrl: "",
+  apkUrl: "https://github.com/MahimHossainBD/MultiSiteBrowser/releases/latest/download/MultiSiteBrowser.apk",
   siteUrl: "https://multisitebrowser.onrender.com",
   updated: "19 December 2026",
   developer: {
