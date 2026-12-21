@@ -40,6 +40,12 @@
 <footer id="ftr"></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
-<script>document.getElementById("clinks").innerHTML=SiteUI.socialLinks("");</script>
+<script>
+(function(){
+  var h=SiteUI.socialLinks("");
+  if(SITE.feedbackUrl) h+='<a class="btn" target="_blank" rel="noopener" href="'+SITE.feedbackUrl+'">'+SiteUI.icon("ext")+SiteUI.t("Send feedback","মতামত পাঠান")+'</a>';
+  document.getElementById("clinks").innerHTML=h;
+})();
+</script>
 </body>
 </html>

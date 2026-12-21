@@ -42,6 +42,26 @@
     </div>
     <div class="show-in-app" style="color:var(--muted)"><span class="en">You already have the app.</span><span class="bn">অ্যাপটি আপনার কাছে আছেই।</span></div>
   </div>
+  <div class="relgrid reveal">
+    <div><small><span class="en">Version</span><span class="bn">ভার্সন</span></small><b data-ver data-cfg="version"></b></div>
+    <div><small><span class="en">Size</span><span class="bn">সাইজ</span></small><b id="rSize">&mdash;</b></div>
+    <div><small><span class="en">Released</span><span class="bn">প্রকাশ</span></small><b id="rDate">&mdash;</b></div>
+    <div><small><span class="en">Downloads</span><span class="bn">ডাউনলোড</span></small><b id="rDl">&mdash;</b></div>
+  </div>
+  <div class="sha" id="shaRow" style="display:none">
+    <small>SHA-256</small><code id="sha"></code>
+    <button class="btn" id="copySha" data-icon="copy"><span class="en">Copy</span><span class="bn">কপি</span></button>
+  </div>
+  <div class="acts2 hide-in-app">
+    <button class="btn" id="shareBtn" data-icon="share"><span class="en">Share</span><span class="bn">শেয়ার</span></button>
+    <a class="btn" href="help.html" data-icon="help"><span class="en">Having trouble? Help</span><span class="bn">সমস্যা হচ্ছে? সাহায্য</span></a>
+    <a class="btn" href="whatsnew.html" data-icon="zap"><span class="en">What's new</span><span class="bn">নতুন কী আছে</span></a>
+  </div>
+  <div class="qr hide-in-app reveal">
+    <img src="qr-install.svg" alt="QR code">
+    <div><h3><span class="en">On a computer? Scan with your phone</span><span class="bn">কম্পিউটারে আছেন? ফোন দিয়ে স্ক্যান করুন</span></h3>
+    <p><span class="en">Point your phone camera at this code to open this page on your phone and install the app.</span><span class="bn">ফোনের ক্যামেরা এই কোডের দিকে ধরলে এই পেজ ফোনে খুলবে, সেখান থেকে অ্যাপ ইনস্টল করুন।</span></p></div>
+  </div>
 </section>
 
 <section class="sec">
@@ -57,7 +77,15 @@
   </div>
 </section>
 
-<section class="sec alt">
+<section class="sec alt" id="shots" style="display:none">
+  <div class="wrap">
+    <span class="eyebrow" data-icon="phone"><span class="en">Screenshots</span><span class="bn">স্ক্রিনশট</span></span>
+    <h2><span class="en">See it in action</span><span class="bn">অ্যাপটা দেখে নিন</span></h2>
+    <div class="shots" id="shotList"></div>
+  </div>
+</section>
+
+<section class="sec">
   <div class="wrap" style="max-width:780px">
     <span class="eyebrow" data-icon="search"><span class="en">FAQ</span><span class="bn">সাধারণ প্রশ্ন</span></span>
     <h2><span class="en">Questions, answered</span><span class="bn">প্রশ্নের উত্তর</span></h2>
@@ -72,5 +100,45 @@
 <footer id="ftr"></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/release.js"></script>
+<script>
+(function () {
+  var S = window.SITE, R = window.SiteRelease, I = window.SiteUI, $ = function (s) { return document.querySelector(s); };
+  function put(sel, en, bn) { var el = $(sel); el.innerHTML = '<span class="en"></span><span class="bn"></span>'; el.children[0].textContent = en; el.children[1].textContent = bn; }
+  R.load(function (list) {
+    var rel = R.latest(list); if (!rel) return;
+    var a = R.apk(rel);
+    $("[data-ver]").textContent = rel.tag_name.replace(/^v/i, "");
+    put("#rDate", R.date(rel.published_at, "en"), R.date(rel.published_at, "bn"));
+    if (!a) return;
+    $("#rSize").textContent = R.size(a.size);
+    $("#rDl").textContent = String(a.download_count);
+    if (a.digest) {
+      var h = a.digest.replace(/^sha256:/, "");
+      $("#sha").textContent = h; $("#shaRow").style.display = "flex";
+      $("#copySha").onclick = function () { I.copy(h, function () { I.toast(I.t("Copied", "কপি হয়েছে")); }); };
+    }
+    if (!S.apkUrl) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-apk]"), function (x) { x.href = a.browser_download_url; x.setAttribute("download", ""); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-show="apk"]'), function (x) { x.style.display = ""; });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-show="noapk"]'), function (x) { x.style.display = "none"; });
+    }
+  });
+  $("#shareBtn").onclick = function () {
+    var url = S.siteUrl + "/install.html";
+    if (navigator.share) navigator.share({ title: S.product, text: S.product + " - " + S.brand, url: url }).catch(function () {});
+    else I.copy(url, function () { I.toast(I.t("Link copied", "লিংক কপি হয়েছে")); });
+  };
+  if (S.screenshots && S.screenshots.length) {
+    var box = $("#shotList");
+    S.screenshots.forEach(function (src) {
+      var d = document.createElement("div"); d.className = "phone";
+      var im = document.createElement("img"); im.src = src; im.loading = "lazy"; im.alt = "";
+      d.appendChild(im); box.appendChild(d);
+    });
+    $("#shots").style.display = "";
+  }
+})();
+</script>
 </body>
 </html>

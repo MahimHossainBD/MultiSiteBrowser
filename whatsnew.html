@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/boot.js"></script>
+<noscript><style>body{opacity:1}.reveal{opacity:1;transform:none}</style></noscript>
+<title>What's new | Multi Site</title>
+<meta name="description" content="Release notes and version history of Multi Site Browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Multi Site Browser">
+<meta property="og:title" content="What's new | Multi Site">
+<meta property="og:description" content="Release notes and version history of Multi Site Browser.">
+<meta property="og:url" content="https://multisitebrowser.onrender.com/whatsnew.html">
+<meta property="og:image" content="https://multisitebrowser.onrender.com/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header id="hdr"></header>
+<main>
+<section class="phero">
+  <div class="wrap">
+    <div class="chip c-yellow" data-icon="zap"></div>
+    <h1><span class="en">What's new</span><span class="bn">নতুন কী আছে</span></h1>
+    <p><span class="en">Every version of Multi Site and what changed in it.</span><span class="bn">Multi Site-এর প্রতিটি ভার্সন এবং তাতে কী বদলেছে।</span></p>
+  </div>
+</section>
+<section class="wrap" style="max-width:780px;padding-bottom:80px">
+  <div id="rels"><p class="empty"><span class="en">Loading&hellip;</span><span class="bn">লোড হচ্ছে&hellip;</span></p></div>
+</section>
+</main>
+<footer id="ftr"></footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/release.js"></script>
+<script>
+(function () {
+  var S = window.SITE, R = window.SiteRelease, I = window.SiteUI, box = document.getElementById("rels");
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function bilingual(en, bn) { var f = document.createDocumentFragment(); var a = el("span", "en", en), b = el("span", "bn", bn); f.appendChild(a); f.appendChild(b); return f; }
+  function notes(txt) {
+    var wrap = el("div"), ul = null;
+    txt.split(/\r?\n/).forEach(function (line) {
+      line = line.trim(); if (!line) { ul = null; return; }
+      var m = line.match(/^[-*]\s+(.*)/);
+      if (m) { if (!ul) { ul = el("ul"); wrap.appendChild(ul); } ul.appendChild(el("li", "", m[1])); }
+      else { ul = null; wrap.appendChild(el("p", "", line.replace(/^#+\s*/, ""))); }
+    });
+    return wrap;
+  }
+  function fallbackFor(v) { return (S.changelog || []).filter(function (c) { return c.v === String(v).replace(/^v/i, ""); })[0]; }
+  function fbList(c) {
+    var ul = el("ul");
+    c.en.forEach(function (t, i) { var li = el("li"); li.appendChild(bilingual(t, c.bn[i] || t)); ul.appendChild(li); });
+    return ul;
+  }
+  function card(version, dateEn, dateBn, latest, body, apk) {
+    var c = el("div", "rel reveal in"), top = el("div", "top");
+    top.appendChild(el("h3", "", "Multi Site Browser " + version));
+    if (latest) top.appendChild(el("span", "badge", "Latest"));
+    var d = el("span", "d"); d.appendChild(bilingual(dateEn, dateBn)); top.appendChild(d);
+    c.appendChild(top); c.appendChild(body);
+    if (apk) { var a = el("a", "btn primary"); a.href = apk.browser_download_url; a.setAttribute("download", ""); a.appendChild(bilingual("Download APK", "APK ডাউনলোড")); c.appendChild(a); }
+    return c;
+  }
+  function renderFallback() {
+    box.innerHTML = "";
+    (S.changelog || []).forEach(function (c, i) { box.appendChild(card(c.v, c.date, c.date, i === 0, fbList(c), null)); });
+    if (!(S.changelog || []).length) box.appendChild(el("p", "empty", "No releases yet."));
+  }
+  R.load(function (list) {
+    var rels = (list || []).filter(function (r) { return !r.draft; });
+    if (!rels.length) { renderFallback(); return; }
+    box.innerHTML = "";
+    var first = true;
+    rels.forEach(function (r) {
+      var ver = r.tag_name.replace(/^v/i, ""), body;
+      var fb = fallbackFor(ver);
+      if (r.body && r.body.trim()) body = notes(r.body);
+      else if (fb) body = fbList(fb);
+      else { body = el("p"); body.appendChild(bilingual("Release notes were not added for this version.", "এই ভার্সনের রিলিজ নোট দেওয়া হয়নি।")); }
+      var latest = first && !r.prerelease; first = false;
+      box.appendChild(card(ver, R.date(r.published_at, "en"), R.date(r.published_at, "bn"), latest, body, latest ? R.apk(r) : null));
+    });
+  });
+})();
+</script>
+</body>
+</html>

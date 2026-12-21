@@ -15,3 +15,10 @@ app version and the APK download link.
 ## GitHub + Render (free static site)
 Upload ALL files and the `assets` folder to the repository root.
 Render: Static Site, Build Command empty, Publish Directory `.`
+
+## New pages and features
+- install.html: version, size, date and download count come from GitHub automatically; QR code (desktop only); share button; screenshots.
+- whatsnew.html: release notes from GitHub Releases (fallback list is `changelog` in assets/config.js).
+- help.html: fixes for common install and usage problems.
+- Screenshots: upload pictures to a `shots` folder and list them in `screenshots` in assets/config.js.
+- qr-install.svg is the QR code for https://multisitebrowser.onrender.com/install.html (regenerate it if the address changes).
