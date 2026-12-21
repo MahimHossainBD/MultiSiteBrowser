@@ -8,7 +8,10 @@ window.SITE = {
   // or paste a full https link. Leave empty to show "Link coming soon".
   apkUrl: "https://github.com/MahimHossainBD/MultiSiteBrowser/releases/latest/download/MultiSiteBrowser.apk",
   siteUrl: "https://multisitebrowser.onrender.com",
-  updated: "19 December 2026",
+  updated: "21 December 2026",
+  repo: "MahimHossainBD/MultiSiteBrowser",   // GitHub repository that holds the releases
+  feedbackUrl: "",   // optional: link to a free Google Form for feedback and bug reports
+  screenshots: [],   // e.g. ["shots/1.jpg", "shots/2.jpg"] (upload the pictures to a "shots" folder)
   developer: {
     name: "MahimHossainBD",
     role: { en: "Developer", bn: "ডেভেলপার" },
@@ -25,6 +28,12 @@ window.SITE = {
     whatsapp: "",   // number with country code, digits only
     email: ""
   },
+  // Shown on the What's new page when GitHub cannot be reached
+  changelog: [
+    { v: "1.0", date: "20 December 2026",
+      en: ["First public release.", "Many websites in one browser, floating browser and return button.", "Ad and tracker blocker, data saver and live RAM, CPU and data meters."],
+      bn: ["প্রথম পাবলিক রিলিজ।", "এক ব্রাউজারে একাধিক ওয়েবসাইট, ভাসমান ব্রাউজার ও রিটার্ন বাটন।", "অ্যাড ও ট্র্যাকার ব্লকার, ডেটা সেভার এবং লাইভ RAM, CPU ও ডেটা মিটার।"] }
+  ],
   shortcuts: [
     { n: "Google", u: "https://www.google.com" },
     { n: "YouTube", u: "https://www.youtube.com" },

@@ -28,6 +28,9 @@
     menu: '<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',
     search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
     float: '<rect x="2" y="3" width="20" height="14" rx="2"/><rect x="11" y="10" width="8" height="5" rx="1"/><line x1="8" y1="21" x2="16" y2="21"/>',
+    help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
     alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
     youtube: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>',
     facebook: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
@@ -42,6 +45,16 @@
   }
   function t(en, bn) { return '<span class="en">' + en + '</span><span class="bn">' + bn + '</span>'; }
   window.SiteUI = { icon: icon, t: t };
+  var toastEl;
+  window.SiteUI.toast = function (msg) {
+    if (!toastEl) { toastEl = doc.createElement("div"); toastEl.className = "toast"; doc.body.appendChild(toastEl); }
+    toastEl.innerHTML = msg; toastEl.className = "toast show";
+    setTimeout(function () { toastEl.className = "toast"; }, 1800);
+  };
+  window.SiteUI.copy = function (text, done) {
+    function fallback() { var a = doc.createElement("textarea"); a.value = text; a.style.position = "fixed"; a.style.opacity = "0"; doc.body.appendChild(a); a.select(); try { doc.execCommand("copy"); } catch (e) {} doc.body.removeChild(a); done && done(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done && done(); }, fallback); else fallback();
+  };
 
   /* ---------- social links ---------- */
   var SOC = {
@@ -75,6 +88,8 @@
     ["developer.html", "code", t("Developer", "ডেভেলপার")]
   ];
   var MORE = [
+    ["whatsnew.html", "zap", t("What's new", "নতুন কী আছে")],
+    ["help.html", "help", t("Help", "সাহায্য")],
     ["privacy.html", "shield", t("Privacy Policy", "প্রাইভেসি পলিসি")],
     ["terms.html", "file", t("Terms of Use", "ব্যবহারের শর্তাবলী")],
     ["contact.html", "mail", t("Contact", "যোগাযোগ")]
@@ -97,7 +112,7 @@
     ftr.className = "ftr";
     ftr.innerHTML = '<div class="wrap"><div class="fg"><div><a class="brand" href="index.html"><img src="favicon.png" alt=""><span>' + S.brand + '</span></a>' +
       '<p class="about">' + t("A free browser that keeps all your favourite websites in one place.", "একটি ফ্রি ব্রাউজার, যেখানে আপনার পছন্দের সব ওয়েবসাইট এক জায়গায় থাকে।") + '</p></div>' +
-      '<div><h4>' + t("Explore", "এক্সপ্লোর") + '</h4><a href="index.html">' + t("Home", "হোম") + '</a><a href="index.html#features">' + t("Features", "ফিচার") + '</a><a class="hide-in-app" href="install.html">' + t("Install app", "অ্যাপ ইনস্টল") + '</a></div>' +
+      '<div><h4>' + t("Explore", "এক্সপ্লোর") + '</h4><a href="index.html">' + t("Home", "হোম") + '</a><a href="index.html#features">' + t("Features", "ফিচার") + '</a><a class="hide-in-app" href="install.html">' + t("Install app", "অ্যাপ ইনস্টল") + '</a><a href="whatsnew.html">' + t("What's new", "নতুন কী আছে") + '</a><a href="help.html">' + t("Help", "সাহায্য") + '</a></div>' +
       '<div><h4>' + t("Legal", "আইনি") + '</h4><a href="privacy.html">' + t("Privacy Policy", "প্রাইভেসি পলিসি") + '</a><a href="terms.html">' + t("Terms of Use", "ব্যবহারের শর্তাবলী") + '</a><a href="contact.html">' + t("Contact", "যোগাযোগ") + '</a></div>' +
       '<div><h4>' + t("Developer", "ডেভেলপার") + '</h4><a href="developer.html">' + S.developer.name + '</a>' +
       (S.socials.tiktok ? '<a href="' + SOC.tiktok.u(S.socials.tiktok) + '" target="_blank" rel="noopener">TikTok</a>' : "") + '</div></div>' +
